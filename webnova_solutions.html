@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>WebNova Solutions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --dark-navy: #0A2A43;
+            --mid-navy: #12395C;
+            --light-blue: #2E8BFF;
+            --accent-orange: #FF8A00;
+            --bg-light: #f5f7fb;
+            --text-main: #1f2933;
+            --text-muted: #6b7280;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Навигация */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 42, 67, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo {
+            height: 34px;
+            width: auto;
+        }
+
+        .nav-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .nav-brand-title {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 18px;
+        }
+
+        .nav-brand-sub {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            padding: 6px 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-orange), var(--light-blue));
+            transition: width 0.2s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero секция */
+
+        .hero {
+            background: radial-gradient(circle at top left, rgba(46, 139, 255, 0.25), transparent 55%),
+                        radial-gradient(circle at top right, rgba(255, 138, 0, 0.18), transparent 55%),
+                        radial-gradient(circle at center, rgba(255, 255, 255, 0.08), transparent 60%),
+                        linear-gradient(135deg, var(--dark-navy), #050b14);
+            color: #ffffff;
+            padding: 70px 20px 80px;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-kicker {
+            font-size: 13px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-size: 34px;
+            line-height: 1.2;
+            margin: 0 0 14px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(90deg, var(--accent-orange), var(--light-blue));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.78);
+            margin-bottom: 22px;
+            max-width: 480px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(15, 118, 255, 0.12);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            font-size: 12px;
+            color: rgba(226, 232, 240, 0.9);
+            margin-bottom: 16px;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: radial-gradient(circle, #22c55e, #15803d);
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .btn-primary {
+            border: none;
+            cursor: pointer;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #0b1120;
+            background: linear-gradient(135deg, var(--accent-orange), #ffd166);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.45);
+        }
+
+        .btn-secondary {
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            background: rgba(15, 23, 42, 0.6);
+            color: rgba(226, 232, 240, 0.9);
+            cursor: pointer;
+        }
+
+        .hero-meta {
+            font-size: 12px;
+            color: rgba(148, 163, 184, 0.9);
+        }
+
+        .hero-meta strong {
+            color: #e5e7eb;
+        }
+
+        .hero-logo-wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-logo-card {
+            position: relative;
+            padding: 26px 26px 22px;
+            border-radius: 18px;
+            background: radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 60%),
+                        linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.85));
+            box-shadow:
+                0 18px 45px rgba(15, 23, 42, 0.75),
+                0 0 0 1px rgba(148, 163, 184, 0.35);
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            min-width: 260px;
+        }
+
+        .hero-logo-glow {
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.18), transparent 60%);
+            opacity: 0.7;
+            filter: blur(10px);
+            z-index: -1;
+        }
+
+        .hero-logo-img {
+            max-width: 210px;
+            height: auto;
+            display: block;
+        }
+
+        .hero-logo-caption {
+            font-size: 12px;
+            color: rgba(209, 213, 219, 0.9);
+        }
+
+        /* Основни секции */
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            margin-bottom: 18px;
+        }
+
+        .section-kicker {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--light-blue);
+            margin-bottom: 4px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin: 0 0 6px;
+            color: #111827;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 520px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 26px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 18px 18px 16px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0 0 6px;
+        }
+
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .pill {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #3730a3;
+        }
+
+        .pill-alt {
+            background: #ecfeff;
+            color: #0369a1;
+        }
+
+        .pill-warm {
+            background: #fff7ed;
+            color: #c05621;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .list {
+            padding-left: 18px;
+            margin: 6px 0 0;
+        }
+
+        .list li {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        /* Контакти */
+
+        .contact-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 22px;
+            align-items: center;
+        }
+
+        .contact-main {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #e5e7eb;
+            border-radius: 16px;
+            padding: 20px 20px 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-main::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at top left, rgba(46, 139, 255, 0.35), transparent 60%),
+                radial-gradient(circle at bottom right, rgba(255, 138, 0, 0.3), transparent 60%);
+            opacity: 0.9;
+            filter: blur(12px);
+        }
+
+        .contact-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-title {
+            font-size: 18px;
+            margin: 0 0 6px;
+        }
+
+        .contact-text {
+            font-size: 14px;
+            color: rgba(209, 213, 219, 0.9);
+            margin-bottom: 14px;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 14px;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: rgba(148, 163, 184, 0.9);
+        }
+
+        .contact-value a {
+            color: #e5e7eb;
+            text-decoration: none;
+        }
+
+        .contact-value a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-side {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .contact-side strong {
+            color: #111827;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 16px 20px 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            background: #f3f4f6;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner,
+            .two-col,
+            .grid-3,
+            .grid-2,
+            .contact-card {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero {
+                padding-top: 60px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-logo-card {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-inner">
+        <div class="nav-left">
+            <img src="logo.png" alt="WebNova Solutions лого" class="nav-logo">
+            <div class="nav-brand">
+                <span class="nav-brand-title">WebNova Solutions</span>
+                <span class="nav-brand-sub">Уеб агенция за модерни бизнеси</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="#about">За нас</a>
+            <a href="#services">Услуги</a>
+            <a href="#advantages">Предимства</a>
+            <a href="#contact">Контакти</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div>
+            <div class="hero-kicker">Startup уеб агенция</div>
+            <h1 class="hero-title">
+                Дай <span>живот на бизнеса си онлайн</span>.
+            </h1>
+            <p class="hero-subtitle">
+                WebNova Solutions създава и поддържа модерни фирмени уебсайтове за малки и средни бизнеси,
+                които искат да изглеждат професионално и да печелят повече клиенти онлайн.
+            </p>
+
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span>Изработка на сайт до 10 работни дни</span>
+            </div>
+
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                    Запитване за уебсайт
+                </button>
+                <button class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+                    Виж услугите
+                </button>
+            </div>
+
+            <div class="hero-meta">
+                <strong>Малки и средни фирми</strong> · корпоративни сайтове · поддръжка · SEO оптимизация
+            </div>
+        </div>
+
+        <div class="hero-logo-wrap">
+            <div class="hero-logo-card">
+                <div class="hero-logo-glow"></div>
+                <img src="logo.png" alt="WebNova Solutions лого" class="hero-logo-img">
+                <div class="hero-logo-caption">
+                    Модерна уеб агенция за фирмени сайтове
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main>
+    <section id="about">
+        <div class="section-header">
+            <div class="section-kicker">За WebNova Solutions</div>
+            <h2 class="section-title">Модерна стартъп уеб агенция за фирмени сайтове</h2>
+            <p class="section-subtitle">
+                Специализираме в създаване и поддръжка на корпоративни уебсайтове, landing pages и онлайн каталози
+                за бизнеси, които нямат собствен IT екип, но искат силно онлайн присъствие.
+            </p>
+        </div>
+
+        <div class="two-col">
+            <div class="card">
+                <div class="card-title">Какъв проблем решаваме</div>
+                <p>Много малки и средни фирми:</p>
+                <ul class="list">
+                    <li>нямат добре изградена онлайн визия;</li>
+                    <li>нямат технически опит за поддръжка на сайт;</li>
+                    <li>губят клиенти заради остарели или неработещи сайтове.</li>
+                </ul>
+                <p>
+                    WebNova Solutions предлага достъпни, модерни и бързи уеб решения, които подобряват онлайн
+                    присъствието и увеличават продажбите.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">За кого е WebNova</div>
+                <p>Нашите клиенти най-често са:</p>
+                <ul class="list">
+                    <li>малки и средни предприятия и нови бизнеси;</li>
+                    <li>онлайн магазини в начален етап;</li>
+                    <li>фирми без IT персонал;</li>
+                    <li>занаяти, услуги, ресторанти, салони, транспортни фирми, счетоводни къщи и др.</li>
+                </ul>
+                <div class="pill-list">
+                    <span class="pill">Малки и средни бизнеси</span>
+                    <span class="pill-alt">Стартиращи компании</span>
+                    <span class="pill-warm">Локални услуги</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-header">
+            <div class="section-kicker">Услуги</div>
+            <h2 class="section-title">Всичко необходимо за твоя фирмен сайт</h2>
+            <p class="section-subtitle">
+                От първата идея до поддръжката – WebNova Solutions покрива целия цикъл по изработка и развитие
+                на корпоративни уебсайтове.
+            </p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-title">Изработка на уебсайтове</div>
+                <p>
+                    Корпоративни сайтове, блогове и онлайн каталози с индивидуален дизайн, без готови шаблони.
+                </p>
+                <ul class="list">
+                    <li>Съвременен UI/UX дизайн</li>
+                    <li>WordPress, HTML/CSS/JS</li>
+                    <li>Мобилна версия по подразбиране</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Поддръжка и сигурност</div>
+                <p>
+                    Абонаментна поддръжка, за да не мислиш за обновления, защита и архивиране.
+                </p>
+                <ul class="list">
+                    <li>Обновления и поправки</li>
+                    <li>Мониторинг и бекъп</li>
+                    <li>Техническа помощ при проблем</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">SEO оптимизация</div>
+                <p>
+                    Техническа и съдържателна оптимизация за по-добро класиране в Google.
+                </p>
+                <ul class="list">
+                    <li>Ключови думи и структура</li>
+                    <li>On-page оптимизация</li>
+                    <li>Интеграция с Google Analytics</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="height: 16px;"></div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">Редизайн на стари сайтове</div>
+                <p>
+                    Превръщаме остарели сайтове в модерни, бързи и мобилно-приятелски платформи.
+                </p>
+                <ul class="list">
+                    <li>Актуализирана визия и структура</li>
+                    <li>Подобрено потребителско изживяване</li>
+                    <li>По-добра скорост и сигурност</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Хостинг и домейн управление</div>
+                <p>
+                    Помагаме с избор, настройка и управление на хостинг и домейн, за да работи сайтът ти стабилно.
+                </p>
+                <ul class="list">
+                    <li>Настройка на хостинг план</li>
+                    <li>SSL сертификати</li>
+                    <li>Техническа комуникация с доставчици</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages">
+        <div class="section-header">
+            <div class="section-kicker">Предимства</div>
+            <h2 class="section-title">Защо да избереш WebNova Solutions</h2>
+            <p class="section-subtitle">
+                Комбинираме индивидуален подход, бърза изработка и дългосрочна поддръжка, за да имаш сайт,
+                който работи за твоя бизнес.
+            </p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-title">Индивидуален дизайн</div>
+                <p>
+                    Не използваме готови шаблони – всеки сайт е съобразен с бранда, целите и аудиторията ти.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Бърза изработка</div>
+                <p>
+                    Стартов фирмен сайт може да бъде готов до 10 работни дни след уточняване на съдържанието.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Достъпни абонаментни планове</div>
+                <p>
+                    Гъвкави планове за поддръжка, подходящи за малки и средни бизнеси без собствен IT екип.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">24/7 техническа поддръжка</div>
+                <p>
+                    При критични проблеми реагираме бързо, за да минимизираме риска от загуба на клиенти.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Оптимизация за Google</div>
+                <p>
+                    SEO е заложено още при изработката, за да може сайтът ти да бъде откриваем.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Мобилна версия по подразбиране</div>
+                <p>
+                    Всеки проект е напълно адаптивен и изглежда добре на телефон, таблет и десктоп.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <div class="section-kicker">Контакти</div>
+            <h2 class="section-title">Готов ли си да дадеш нов живот на бизнеса си онлайн?</h2>
+            <p class="section-subtitle">
+                Изпрати ни кратко описание на твоя бизнес и какъв сайт ти е необходим, а ние ще се свържем с теб
+                с предложение и ориентировъчна оферта.
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-main">
+                <div class="contact-inner">
+                    <h3 class="contact-title">Свържи се с WebNova Solutions</h3>
+                    <p class="contact-text">
+                        Предпочитаме ясна и директна комуникация. Пиши ни имейл и ще отговорим възможно най-бързо
+                        с конкретни стъпки и идеи за твоя сайт.
+                    </p>
+                    <div class="contact-row">
+                        <div>
+                            <div class="contact-label">Имейл за поддръжка и запитвания</div>
+                            <div class="contact-value">
+                                <a href="mailto:support@webnova.org">support@webnova.org</a>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="contact-label">Телефон: </div>
+                            <div class="contact-value">
+                                +359 899 999 999
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-side">
+                <p>
+                    <strong>Какво да включиш в запитването:</strong>
+                </p>
+                <ul class="list">
+                    <li>Кратко описание на бизнеса ти;</li>
+                    <li>Какъв тип сайт ти е необходим (фирмен, каталог, блог и др.);</li>
+                    <li>Имаш ли вече домейн и хостинг;</li>
+                    <li>Примерни сайтове, които ти харесват (по желание).</li>
+                </ul>
+                <p>
+                    На база на това ще ти предложим подходяща структура, срок и ориентировъчен бюджет.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <span>&copy; 2026 WebNova Solutions. Всички права запазени.</span>
+        <span>„Вашият сайт – вашето лице в интернет.“</span>
+    </div>
+</footer>
+
+</body>
+</html>
